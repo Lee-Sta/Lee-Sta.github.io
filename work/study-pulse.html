@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>StudyPulse · 学习记录变成下一步</title>
+<meta name="description" content="StudyPulse：一个只用 Python 标准库的本地学习分析小工具，把错题本、复习队列和学习计时变成一份可读的 HTML 报告。">
+<link rel="stylesheet" href="../assets/sub.css">
+</head>
+<body>
+<header class="topbar"><div class="wrap topbar-inner">
+  <a class="brand" href="../index.html">郑杰鑫 <span>学习档案</span></a>
+  <a class="back" href="../index.html">← 返回主页</a>
+</div></header>
+<main class="wrap">
+  <section class="hero">
+    <p class="kicker">WORK 01 / STUDY PULSE</p>
+    <h1>StudyPulse</h1>
+    <p class="lede">把错题本、复习队列和学习计时，变成一份能直接看的本地报告。</p>
+    <p class="hero-meta">Python 标准库 · 本地运行 · 2026.12 · V0.1</p>
+    <div class="actions">
+      <a class="btn" href="study-pulse-demo.html" target="_blank" rel="noopener">打开示例报告 ↗</a>
+      <a class="btn ghost" href="../index.html#now">我最近在做什么</a>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>为什么做它</h2>
+    <div class="grid">
+      <div class="card"><h3>问题不在“记录太少”</h3><p>错题、复习节点、计时都记了，但它们散在几个文件里；想知道“我总错哪类、今天先复习什么”，还得自己翻。</p></div>
+      <div class="card"><h3>先做一个能跑的小工具</h3><p>不先碰大模型：先用 Python 把本地记录读清楚，让一份报告能在我自己每天的学习里用起来。</p></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>它长什么样</h2>
+    <p class="note">下面是示例数据生成的报告，数据全部虚构；真实学习记录只在本机处理，不上传。</p>
+    <figure class="shot-wrap">
+      <img class="shot" src="../assets/study-pulse-demo.png" alt="StudyPulse 示例报告：6 条错题、6 条复习项、5.0 小时计时，包含错因分布与接下来先做哪一件事">
+      <figcaption>示例报告 · 错因分布 / 规则建议 / 最近错题 / 复习队列 / 学习时长</figcaption>
+    </figure>
+  </section>
+
+  <section class="section">
+    <h2>数据怎么流</h2>
+    <div class="flow">
+      <div><b>01 / READ</b>读本地 Markdown 与 JSON：错题本、复习队列、计时。</div>
+      <div><b>02 / PARSE</b>把表格和计时片段变成结构化记录；格式不对就跳过并提示。</div>
+      <div><b>03 / SUMMARIZE</b>按七类错因、复习节点、日期和 tag 聚合。</div>
+      <div><b>04 / REPORT</b>生成单文件 HTML：摘要、错因条、明细与一条规则建议。</div>
+    </div>
+    <div class="dark">
+      <h2>它现在做 / 还不做</h2>
+      <div class="grid">
+        <div><h3>现在做</h3><ul><li>错题七类统计</li><li>复习队列未测 / 逾期提示</li><li>学习时长按日期汇总</li><li>无外部依赖，本地直接跑</li></ul></div>
+        <div><h3>还不做</h3><ul><li>不做“预测下一题”</li><li>不做自动学习计划</li><li>不做云同步</li><li>不做大模型对话（下一步再学）</li></ul></div>
+      </div>
+      <p class="note" style="margin-top:16px">这里只是规则报告，不是机器学习模型。承认边界，比把“AI”写得很满更重要。</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>怎么运行</h2>
+    <p>需要 Python 3.10+，只用标准库；在项目文件夹里运行：</p>
+    <pre><code>python study_pulse.py --root "自己的学习记录目录" --out report.html</code></pre>
+    <p class="note">输入文件为 <code class="inline">03-错题本.md</code>、<code class="inline">04-复习队列.md</code>、<code class="inline">15-学习计时.json</code>；输出是单文件 HTML，不联网、不上传。</p>
+  </section>
+
+  <section class="section">
+    <h2>我负责什么</h2>
+    <div class="grid">
+      <div class="card"><h3>我的部分</h3><p>确定问题、输入字段和验收标准；在自己的学习数据上运行、核对输出，并判断哪些结论能写、哪些不能写。</p></div>
+      <div class="card"><h3>使用的帮助</h3><p>V0.1 的脚手架与页面由 AI 教练协助生成；这是个人项目 + AI 协作 / 辅助开发，不声称全部代码从零手写。</p></div>
+    </div>
+    <p class="note" style="margin-top:16px">下一步：把“描述”升级为“验证”，加入复习提取测试的记录；再决定是否向知识追踪或检索方向走。</p>
+  </section>
+</main>
+<footer><div class="wrap footer-inner"><span>个人学习档案 / Learning Dossier</span><span>公开版 · 2026-12-18</span></div></footer>
+</body>
+</html>
